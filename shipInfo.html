@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ship Information - Cruzo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a5c 50%, #0d2137 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding-bottom: 60px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 300%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .savings-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d4ff, #00ff88);
+            color: #0a1628;
+            padding: 15px 30px;
+            border-radius: 50px;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            animation: bounce 2s infinite;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .savings-details {
+            margin-top: 15px;
+            font-size: 1rem;
+            color: #fff;
+        }
+
+        .savings-details span {
+            display: inline-block;
+            margin: 5px 15px;
+            padding: 8px 15px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+        }
+
+        /* Cruise Card Container */
+        .cruise-container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Individual Cruise Card */
+        .cruise-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 25px;
+            margin-bottom: 50px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.8s ease both;
+        }
+
+        .cruise-card:nth-child(1) { animation-delay: 0.1s; }
+        .cruise-card:nth-child(2) { animation-delay: 0.2s; }
+        .cruise-card:nth-child(3) { animation-delay: 0.3s; }
+        .cruise-card:nth-child(4) { animation-delay: 0.4s; }
+        .cruise-card:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cruise-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 80px rgba(0, 212, 255, 0.2);
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        /* Three Column Layout */
+        .cruise-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 1fr;
+            gap: 0;
+            align-items: stretch;
+        }
+
+        /* Left Column - Content */
+        .cruise-content {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(0, 50, 100, 0.4), rgba(0, 30, 60, 0.4));
+        }
+
+        .cruise-content h3 {
+            color: #00d4ff;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .cruise-content h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #fff;
+            line-height: 1.3;
+        }
+
+        .cruise-content h2 {
+            font-size: 1.2rem;
+            color: #f7931e;
+            margin-bottom: 20px;
+        }
+
+        .sailing-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .sailing-info img {
+            width: 25px;
+            height: 30px;
+        }
+
+        .sailing-info span {
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        .info-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .info-tag {
+            padding: 8px 15px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .info-tag.accolades {
+            background: linear-gradient(135deg, #00d4ff, #00ff88);
+            color: #0a1628;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            margin: 15px 0;
+        }
+
+        /* Center Column - Image */
+        .cruise-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cruise-image img {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .cruise-card:hover .cruise-image img {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(0, 150, 255, 0.1), transparent);
+            pointer-events: none;
+        }
+
+        /* Right Column - Price & Offers */
+        .cruise-price {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(0, 30, 60, 0.6), rgba(0, 50, 100, 0.4));
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .price-label {
+            font-size: 1rem;
+            color: #c0d8e8;
+            margin-bottom: 5px;
+        }
+
+        .price-amount {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #00d4ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.5)); }
+            50% { filter: drop-shadow(0 0 20px rgba(0, 255, 136, 0.8)); }
+        }
+
+        .price-amount span {
+            font-size: 1.2rem;
+            -webkit-text-fill-color: #00ff88;
+        }
+
+        /* Offers Section */
+        .offers-section {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
+        }
+
+        .offer-card {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2), rgba(247, 147, 30, 0.2));
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .offer-card:hover {
+            transform: scale(1.02);
+            border-color: #ff6b35;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .offer-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .offer-header img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .offer-header span {
+            color: #ff6b35;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .offer-title {
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .offer-desc {
+            color: #c0d8e8;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .book-btn {
+            margin-top: 20px;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #00d4ff, #00ff88);
+            color: #0a1628;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .book-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .cruise-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .cruise-image {
+                order: -1;
+                height: 300px;
+            }
+
+            .cruise-content, .cruise-price {
+                border: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8rem; }
+            .savings-badge { font-size: 1rem; padding: 10px 20px; }
+            .cruise-content h1 { font-size: 1.4rem; }
+            .price-amount { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>BIG SUMMER SAVINGS</h1>
+        <div class="savings-badge">🎉 Up to Rs 8500 off</div>
+        <div class="savings-details">
+            <span>💰 Up to Rs 500 bonus on all short getaways</span>
+            <span>🔥 Up to 30% off onboard extras</span>
+        </div>
+    </header>
+
+    <div class="cruise-container">
+        
+        <!-- Cruise 1 -->
+        <div class="cruise-card">
+            <div class="cruise-layout">
+                <div class="cruise-content">
+                    <h3>7-day Cruise on Norwegian Sky</h3>
+                    <h1>Europe: England, Germany & Belgium</h1>
+                    <h2>from Paris (Le Havre), France</h2>
+                    <div class="sailing-info">
+                        <img src="cal.svg" alt="Calendar">
+                        <span>Sailing April, 2026 -6</span>
+                    </div>
+                    <div class="info-tags">
+                        <span class="info-tag accolades">🏆 ACCOLADES</span>
+                        <span class="info-tag">🚢 6 PORTS OF CALL</span>
+                    </div>
+                </div>
+                <div class="cruise-image">
+                    <img src="si1.avif" alt="Norwegian Sky">
+                    <div class="image-overlay"></div>
+                </div>
+                <div class="cruise-price">
+                    <p class="price-label">from</p>
+                    <p class="price-amount">$399 <span>PP/USD</span></p>
+                    <div class="offers-section">
+                        <div class="offer-card">
+                            <div class="offer-header">
+                                <img src="doc1.svg" alt="Offer">
+                                <span>More Offers</span>
+                            </div>
+                            <p class="offer-title">50% OFF All Cruises</p>
+                            <p class="offer-desc">Save big with 50% off cruise fares for all guests.</p>
+                        </div>
+                    </div>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cruise 2 -->
+        <div class="cruise-card">
+            <div class="cruise-layout">
+                <div class="cruise-content">
+                    <h3>7-DAY CRUISE on NORWEGIAN SKY</h3>
+                    <h1>Europe: Belgium, Germany & England</h1>
+                    <h2>from Copenhagen, Denmark</h2>
+                    <div class="sailing-info">
+                        <img src="cal.svg" alt="Calendar">
+                        <span>Sailing April, 2026</span>
+                    </div>
+                    <div class="info-tags">
+                        <span class="info-tag accolades">🏆 ACCOLADES</span>
+                        <span class="info-tag">🚢 6 PORTS OF CALL</span>
+                    </div>
+                </div>
+                <div class="cruise-image">
+                    <img src="si2.avif" alt="Norwegian Sky">
+                    <div class="image-overlay"></div>
+                </div>
+                <div class="cruise-price">
+                    <p class="price-label">from</p>
+                    <p class="price-amount">$429 <span>PP/USD</span></p>
+                    <div class="offers-section">
+                        <div class="offer-card">
+                            <div class="offer-header">
+                                <img src="doc1.svg" alt="Offer">
+                                <span>More Offers</span>
+                            </div>
+                            <p class="offer-title">50% OFF All Cruises</p>
+                            <p class="offer-desc">Save big with 50% off cruise fares for all guests.</p>
+                        </div>
+                    </div>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cruise 3 -->
+        <div class="cruise-card">
+            <div class="cruise-layout">
+                <div class="cruise-content">
+                    <h3>6-DAY CRUISE on NORWEGIAN SKY</h3>
+                    <h1>Mediterranean: Italy & France</h1>
+                    <h2>from Rome (Civitavecchia), Italy</h2>
+                    <div class="sailing-info">
+                        <img src="cal.svg" alt="Calendar">
+                        <span>Sailing April, 2026</span>
+                    </div>
+                    <div class="info-tags">
+                        <span class="info-tag accolades">🏆 ACCOLADES</span>
+                        <span class="info-tag">🚢 6 PORTS OF CALL</span>
+                    </div>
+                </div>
+                <div class="cruise-image">
+                    <img src="si3.avif" alt="Norwegian Sky">
+                    <div class="image-overlay"></div>
+                </div>
+                <div class="cruise-price">
+                    <p class="price-label">from</p>
+                    <p class="price-amount">$449 <span>PP/USD</span></p>
+                    <div class="offers-section">
+                        <div class="offer-card">
+                            <div class="offer-header">
+                                <img src="doc1.svg" alt="Offer">
+                                <span>More Offers</span>
+                            </div>
+                            <p class="offer-title">50% OFF All Cruises</p>
+                            <p class="offer-desc">Save big with 50% off cruise fares for all guests.</p>
+                        </div>
+                    </div>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cruise 4 -->
+        <div class="cruise-card">
+            <div class="cruise-layout">
+                <div class="cruise-content">
+                    <h3>7-DAY CRUISE on NORWEGIAN SKY</h3>
+                    <h1>Europe: Belgium, Germany & England</h1>
+                    <h2>from Copenhagen, Denmark</h2>
+                    <div class="sailing-info">
+                        <img src="cal.svg" alt="Calendar">
+                        <span>Sailing April, 2026</span>
+                    </div>
+                    <div class="info-tags">
+                        <span class="info-tag accolades">🏆 ACCOLADES</span>
+                        <span class="info-tag">🚢 6 PORTS OF CALL</span>
+                    </div>
+                </div>
+                <div class="cruise-image">
+                    <img src="si4.avif" alt="Norwegian Sky">
+                    <div class="image-overlay"></div>
+                </div>
+                <div class="cruise-price">
+                    <p class="price-label">from</p>
+                    <p class="price-amount">$449 <span>PP/USD</span></p>
+                    <div class="offers-section">
+                        <div class="offer-card">
+                            <div class="offer-header">
+                                <img src="doc1.svg" alt="Offer">
+                                <span>More Offers</span>
+                            </div>
+                            <p class="offer-title">50% OFF All Cruises</p>
+                            <p class="offer-desc">Save big with 50% off cruise fares for all guests.</p>
+                        </div>
+                    </div>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cruise 5 -->
+        <div class="cruise-card">
+            <div class="cruise-layout">
+                <div class="cruise-content">
+                    <h3>14-day Cruise on Norwegian Epic</h3>
+                    <h1>Transatlantic: Spain</h1>
+                    <h2>from San Juan, Puerto Rico</h2>
+                    <div class="sailing-info">
+                        <img src="cal.svg" alt="Calendar">
+                        <span>Sailing April, 2026</span>
+                    </div>
+                    <div class="info-tags">
+                        <span class="info-tag accolades">🏆 ACCOLADES</span>
+                        <span class="info-tag">🚢 6 PORTS OF CALL</span>
+                    </div>
+                </div>
+                <div class="cruise-image">
+                    <img src="si5.avif" alt="Norwegian Epic">
+                    <div class="image-overlay"></div>
+                </div>
+                <div class="cruise-price">
+                    <p class="price-label">from</p>
+                    <p class="price-amount">$449 <span>PP/USD</span></p>
+                    <div class="offers-section">
+                        <div class="offer-card">
+                            <div class="offer-header">
+                                <img src="doc1.svg" alt="Offer">
+                                <span>More Offers</span>
+                            </div>
+                            <p class="offer-title">50% OFF All Cruises</p>
+                            <p class="offer-desc">Save big with 50% off cruise fares for all guests.</p>
+                        </div>
+                    </div>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
